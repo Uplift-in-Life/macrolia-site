@@ -537,8 +537,65 @@ def main():
     # the app's remote settings (switches, update dialogs, Home message, ...; Jordanka 2026-12-17), read by the app
     # at start: data/app-config.json is the one to edit, it is copied here unchanged (and must stay valid JSON)
     with open(os.path.join(ROOT, "data", "app-config.json"), encoding="utf-8") as f:
-        json.loads(f.read())
+        check_app_config(json.loads(f.read()))
     shutil.copy(os.path.join(ROOT, "data", "app-config.json"), os.path.join(OUT, "app-config.json"))
+
+
+
+def check_app_config(c):
+    """Stops the build when app-config.json has a mistake: the app would ignore that part (or keep the old copy)."""
+    day = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    num = (int, float)
+
+    def bad(msg):
+        raise SystemExit(f"data/app-config.json: {msg}")
+
+    if not isinstance(c, dict):
+        bad("must be one { ... } object")
+    known = {"server", "off", "minVersion", "recVersion", "banner", "review", "foods"}
+    for k in c:
+        if k not in known:
+            bad(f'unknown key "{k}" (known: {", ".join(sorted(known))})')
+    s = c.get("server")
+    if s is not None and not re.match(r"^https://([a-z0-9-]+\.)*(macrolia\.workers\.dev|macrolia\.app|upliftinlife\.com)(/[A-Za-z0-9._/-]*)?$", s.rstrip("/")):
+        bad("server must be https on macrolia.workers.dev, macrolia.app or upliftinlife.com (the app ignores any other)")
+    off = c.get("off", [])
+    if not isinstance(off, list) or any(x not in ("ai", "packs", "partner", "review") for x in off):
+        bad('off must be a list of "ai", "packs", "partner", "review"')
+    for k in ("minVersion", "recVersion"):
+        if not isinstance(c.get(k, 0), int) or isinstance(c.get(k, 0), bool) or c.get(k, 0) < 0:
+            bad(f"{k} must be a whole number >= 0")
+    b = c.get("banner")
+    if b is not None:
+        if not isinstance(b, dict) or not isinstance(b.get("id"), str) or not b["id"].strip():
+            bad("banner needs an id (a new id for every new message)")
+        for k in ("from", "to"):
+            if b.get(k, "") and not (isinstance(b[k], str) and day.match(b[k])):
+                bad(f"banner.{k} must be written YYYY-MM-DD")
+        for k in ("text", "button"):
+            m = b.get(k, {})
+            if not isinstance(m, dict) or any(not isinstance(v, str) for v in m.values()):
+                bad(f"banner.{k} must be {{language: text}}")
+        if not b.get("text", {}).get("en", "").strip():
+            bad("banner.text needs an English text (used for languages without their own)")
+        link = b.get("link")
+        if link is not None and link not in ("plan", "packs") and not str(link).startswith("https://"):
+            bad('banner.link must be "plan", "packs" or an https address')
+    r = c.get("review", {})
+    if not isinstance(r, dict) or not isinstance(r.get("on", False), bool) or any(
+            not isinstance(r.get(k, 0), int) or isinstance(r.get(k, 0), bool) for k in ("minDays", "everyDays")):
+        bad("review must be {on: true/false, minDays: number, everyDays: number}")
+    foods = c.get("foods", {})
+    if not isinstance(foods, dict):
+        bad("foods must be {product id: {kcal, p, c, f, salt}}")
+    for fid, fx in foods.items():
+        if not isinstance(fx, dict) or any(not isinstance(fx.get(k), num) or isinstance(fx.get(k), bool) or fx[k] < 0 for k in ("kcal", "p", "c", "f", "salt")):
+            bad(f"foods.{fid} needs kcal, p, c, f, salt as numbers >= 0")
+        if fx["kcal"] > 950 or fx["p"] + fx["c"] + fx["f"] > 100.5:
+            bad(f"foods.{fid}: impossible values per 100 g (the app would ignore them)")
+        fr = fx.get("from")
+        if fr is not None and (not isinstance(fr, list) or len(fr) != 5 or any(not isinstance(v, num) for v in fr)):
+            bad(f"foods.{fid}.from must be the 5 old values [kcal, p, c, f, salt]")
 
 
 if __name__ == "__main__":
