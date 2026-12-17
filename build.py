@@ -534,6 +534,11 @@ def main():
     write("CNAME", "macrolia.app\n")
     write(".nojekyll", "")
     write("robots.txt", "User-agent: *\nAllow: /\n")
+    # the app's remote settings (switches, update dialogs, Home message, ...; Jordanka 2026-12-17), read by the app
+    # at start: data/app-config.json is the one to edit, it is copied here unchanged (and must stay valid JSON)
+    with open(os.path.join(ROOT, "data", "app-config.json"), encoding="utf-8") as f:
+        json.loads(f.read())
+    shutil.copy(os.path.join(ROOT, "data", "app-config.json"), os.path.join(OUT, "app-config.json"))
 
 
 if __name__ == "__main__":
