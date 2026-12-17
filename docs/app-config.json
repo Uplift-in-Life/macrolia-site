@@ -1,0 +1,9 @@
+{
+ "server": "https://macrolia-ai.macrolia.workers.dev",
+ "off": [],
+ "minVersion": 0,
+ "recVersion": 0,
+ "banner": null,
+ "review": { "on": false, "minDays": 14, "everyDays": 120 },
+ "foods": {}
+}
