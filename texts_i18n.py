@@ -59,10 +59,10 @@ NX = {
         feats=[
             ("Products", "From the label of your own product", "Copy the values per 100 g from the pack, or simply take a photo of the label. The numbers match what you actually eat. Basic foods without a label have official values (USDA, the Swiss and the German food databases), with the source shown for each.", "📷 An AI photo of the label fills in the fields for you"),
             ("Recipes", "Your digital cookbook", "Recipes from grandma's notebook, the cookbooks on your shelf and your favourite groups, all in one place. Enter them once and use them forever.", ""),
-            ("Portion", "Your exact portion from the whole pot", "Weigh the finished dish together with the pot. Macrolia subtracts the pot and works out exactly how much you ate.", ""),
+            ("Portion", "Your exact portion from the whole pot", "Log your portion by weight, by the piece, by percentage or as the whole dish. If you weigh the dish together with the pot, Macrolia automatically subtracts the pot's weight.", ""),
             ("Tomorrow's plan", "Plan, shop, eat", "Enter today what you'll eat tomorrow. Buy only what you need, and at midnight the plan becomes your day.", ""),
-            ("Goal", "Lose, maintain or gain weight", "When you reach your goal, Macrolia switches to maintenance by itself. If life changes, simply switch the mode. Your daily limit follows the Mifflin-St Jeor equation and clinical guidelines, at a safe pace.", ""),
-            ("Restaurant and café", "Know what you eat when you eat out", "Take a photo of your plate and AI recognises what's on it, pick a dish and portion from the list, or copy the calories from the menu. Estimated values are marked with ≈. Better an estimate than nothing.", ""),
+            ("Goal", "Lose, maintain or gain weight", "When you reach your goal, Macrolia automatically switches to maintenance and recalculates your daily targets. If you put a kilo or two back on after the holidays, a break or a pregnancy, one tap takes you back to weight loss. Your daily limit follows the Mifflin-St Jeor equation and clinical guidelines, at a safe pace.", ""),
+            ("Restaurant and café", "Know what you eat when you eat out", "Three ways: pick a dish and portion from the list, enter the calories from the menu, or take a photo of your plate and AI automatically estimates the calories and macros. Estimated values are marked with ≈. Better an estimate than nothing.", ""),
         ],
         alts=dict(label="New product from a photo of the label", rec="Recipes", cook="Portion of a cooked dish", plan="Tomorrow's plan", mode="Switching the mode", rest="AI meal photo"),
         more=[
@@ -111,10 +111,10 @@ NX = {
         feats=[
             ("Produkte", "Genau vom Etikett Ihres Produkts", "Übernehmen Sie die Werte pro 100 g von der Packung oder fotografieren Sie einfach das Etikett. Die Zahlen stimmen mit dem überein, was Sie wirklich essen. Grundlebensmittel ohne Etikett haben amtliche Werte (USDA, die Schweizer und die deutsche Nährwertdatenbank), mit Quellenangabe bei jedem.", "📷 Ein KI-Foto des Etiketts füllt die Felder für Sie aus"),
             ("Rezepte", "Ihr digitales Kochbuch", "Rezepte aus Omas Heft, aus den Kochbüchern im Regal und aus Ihren Lieblingsgruppen, alle an einem Ort. Einmal eingeben und immer wieder nutzen.", ""),
-            ("Portion", "Die genaue Portion aus dem ganzen Topf", "Wiegen Sie das fertige Gericht mitsamt Topf. Macrolia zieht den Topf ab und berechnet genau, wie viel Sie gegessen haben.", ""),
+            ("Portion", "Die genaue Portion aus dem ganzen Topf", "Erfassen Sie Ihre Portion nach Gewicht, nach Stück, in Prozent oder als ganzes Gericht. Wiegen Sie das Gericht samt Topf, zieht Macrolia das Topfgewicht automatisch ab.", ""),
             ("Plan für morgen", "Planen, einkaufen, essen", "Tragen Sie schon heute ein, was Sie morgen essen. Kaufen Sie nur, was Sie brauchen, und um Mitternacht wird der Plan zu Ihrem Tag.", ""),
-            ("Ziel", "Abnehmen, Gewicht halten oder zunehmen", "Am Ziel wechselt Macrolia von selbst zu „Gewicht halten“. Ändert sich das Leben, wechseln Sie einfach den Modus. Ihr Tageslimit folgt der Mifflin-St-Jeor-Formel und klinischen Empfehlungen, mit sicherem Tempo.", ""),
-            ("Restaurant und Café", "Auch auswärts wissen, was Sie essen", "Fotografieren Sie den Teller, und die KI erkennt, was darauf ist, wählen Sie Gericht und Portion aus der Liste, oder übernehmen Sie die Kalorien von der Speisekarte. Geschätzte Werte sind mit ≈ markiert. Lieber geschätzt als gar nicht.", ""),
+            ("Ziel", "Abnehmen, Gewicht halten oder zunehmen", "Am Ziel wechselt Macrolia automatisch zu „Gewicht halten“ und berechnet Ihre Tagesziele neu. Kommen nach den Feiertagen, einem Urlaub oder einer Schwangerschaft ein paar Kilo zurück, sind Sie mit einem Tippen wieder bei „Abnehmen“. Ihr Tageslimit folgt der Mifflin-St-Jeor-Formel und klinischen Empfehlungen, mit sicherem Tempo.", ""),
+            ("Restaurant und Café", "Auch auswärts wissen, was Sie essen", "Drei Möglichkeiten: Sie wählen Gericht und Portion aus der Liste, geben die Kalorien von der Speisekarte ein oder fotografieren den Teller, und die KI schätzt Kalorien und Makros automatisch. Geschätzte Werte sind mit ≈ markiert. Lieber geschätzt als gar nicht.", ""),
         ],
         alts=dict(label="Neues Produkt mit Foto des Etiketts", rec="Rezepte", cook="Portion eines gekochten Gerichts", plan="Plan für morgen", mode="Modus wechseln", rest="KI-Foto vom Gericht"),
         more=[
@@ -166,10 +166,10 @@ NX.update({
         feats=[
             ("Productos", "De la etiqueta de tu producto", "Copias los valores por 100 g del envase o simplemente haces una foto a la etiqueta. Los números coinciden con lo que comes de verdad. Los alimentos básicos sin etiqueta tienen valores oficiales (USDA y las bases de datos suiza y alemana), con la fuente indicada en cada uno.", "📷 Una foto de la etiqueta con IA rellena los campos por ti"),
             ("Recetas", "Tu recetario digital", "Las recetas del cuaderno de la abuela, de los libros de cocina de la estantería y de tus grupos favoritos, todas en un mismo sitio. Las introduces una vez y las usas siempre.", ""),
-            ("Ración", "Tu ración exacta de toda la olla", "Pesas el plato terminado junto con la olla. Macrolia resta la olla y calcula exactamente cuánto has comido.", ""),
+            ("Ración", "Tu ración exacta de toda la olla", "Registras tu ración por peso, por trozos, por porcentaje o el plato entero. Si pesas el plato junto con la olla, Macrolia resta automáticamente el peso de la olla.", ""),
             ("Plan de mañana", "Planificas, compras, comes", "Ya hoy apuntas lo que comerás mañana. Compras solo lo necesario y a medianoche el plan se convierte en tu día.", ""),
-            ("Objetivo", "Perder, mantener o ganar peso", "Cuando llegas a tu objetivo, Macrolia pasa sola a «Mantener peso». Si la vida cambia, simplemente cambias el modo. Tu límite diario sigue la ecuación de Mifflin-St Jeor y las recomendaciones clínicas, a un ritmo seguro.", ""),
-            ("Restaurante y cafetería", "También fuera sabes lo que comes", "Haces una foto al plato y la IA reconoce lo que hay en él, eliges un plato y una ración de la lista o copias las calorías del menú. Los valores a ojo están marcados con ≈. Mejor aproximado que nada.", ""),
+            ("Objetivo", "Perder, mantener o ganar peso", "Cuando llegas a tu objetivo, Macrolia pasa automáticamente a «Mantener peso» y recalcula tus objetivos diarios. Si después de las fiestas, unas vacaciones o un embarazo recuperas algún kilo, con un toque vuelves a «Perder peso». Tu límite diario sigue la ecuación de Mifflin-St Jeor y las recomendaciones clínicas, a un ritmo seguro.", ""),
+            ("Restaurante y cafetería", "También fuera sabes lo que comes", "Tres formas: eliges un plato y una ración de la lista, introduces las calorías del menú o haces una foto al plato y la IA estima automáticamente las calorías y los macros. Los valores a ojo están marcados con ≈. Mejor aproximado que nada.", ""),
         ],
         alts=dict(label="Producto nuevo con foto de la etiqueta", rec="Recetas", cook="Ración de un plato cocinado", plan="Plan de mañana", mode="Cambio de modo", rest="Foto del plato con IA"),
         more=[
@@ -218,10 +218,10 @@ NX.update({
         feats=[
             ("Produits", "Exact, de l'étiquette de votre produit", "Recopiez les valeurs pour 100 g de l'emballage ou prenez simplement l'étiquette en photo. Les chiffres correspondent à ce que vous mangez vraiment. Les aliments de base sans étiquette ont des valeurs officielles (USDA, les bases de données suisse et allemande), avec la source indiquée pour chacun.", "📷 Une photo de l'étiquette avec l'IA remplit les champs pour vous"),
             ("Recettes", "Votre livre de cuisine numérique", "Les recettes du carnet de mamie, des livres de cuisine sur l'étagère et de vos groupes préférés, réunies au même endroit. Saisies une fois, utilisées pour toujours.", ""),
-            ("Portion", "Votre portion exacte de toute la casserole", "Pesez le plat terminé avec la casserole. Macrolia déduit la casserole et calcule exactement ce que vous avez mangé.", ""),
+            ("Portion", "Votre portion exacte de toute la casserole", "Notez votre portion au poids, en parts, en pourcentage ou le plat entier. Si vous pesez le plat avec la casserole, Macrolia déduit automatiquement le poids de la casserole.", ""),
             ("Plan de demain", "Planifier, faire les courses, manger", "Dès aujourd'hui, notez ce que vous mangerez demain. Achetez seulement le nécessaire, et à minuit le plan devient votre journée.", ""),
-            ("Objectif", "Perdre, maintenir ou prendre du poids", "Une fois l'objectif atteint, Macrolia passe d'elle-même à « Maintenir mon poids ». Si la vie change, changez simplement de mode. Votre limite quotidienne suit l'équation de Mifflin-St Jeor et les recommandations cliniques, à un rythme sûr.", ""),
-            ("Restaurant et café", "Savoir ce que vous mangez, même dehors", "Prenez l'assiette en photo et l'IA reconnaît ce qu'elle contient, choisissez un plat et une portion dans la liste ou recopiez les calories du menu. Les valeurs estimées à l'œil sont marquées d'un ≈. Mieux vaut approximatif que rien.", ""),
+            ("Objectif", "Perdre, maintenir ou prendre du poids", "Une fois l'objectif atteint, Macrolia passe automatiquement à « Maintenir mon poids » et recalcule vos objectifs quotidiens. Si vous reprenez quelques kilos après les fêtes, des vacances ou une grossesse, une touche vous ramène à « Perdre du poids ». Votre limite quotidienne suit l'équation de Mifflin-St Jeor et les recommandations cliniques, à un rythme sûr.", ""),
+            ("Restaurant et café", "Savoir ce que vous mangez, même dehors", "Trois façons : choisissez un plat et une portion dans la liste, saisissez les calories du menu ou prenez l'assiette en photo, et l'IA estime automatiquement les calories et les macros. Les valeurs estimées à l'œil sont marquées d'un ≈. Mieux vaut approximatif que rien.", ""),
         ],
         alts=dict(label="Nouveau produit avec une photo de l'étiquette", rec="Recettes", cook="Portion d'un plat cuisiné", plan="Plan de demain", mode="Changer de mode", rest="Photo du plat avec l'IA"),
         more=[
@@ -270,10 +270,10 @@ NX.update({
         feats=[
             ("Prodotti", "Dall'etichetta del tuo prodotto", "Ricopi i valori per 100 g dalla confezione o fotografi semplicemente l'etichetta. I numeri corrispondono a quello che mangi davvero. Gli alimenti base senza etichetta hanno valori ufficiali (USDA, le banche dati svizzera e tedesca), con la fonte indicata per ognuno.", "📷 Una foto dell'etichetta con IA compila i campi al posto tuo"),
             ("Ricette", "Il tuo ricettario digitale", "Le ricette del quaderno della nonna, dei libri di cucina sullo scaffale e dei tuoi gruppi preferiti, tutte in un unico posto. Le inserisci una volta e le usi per sempre.", ""),
-            ("Porzione", "La porzione esatta da tutta la pentola", "Pesi il piatto pronto insieme alla pentola. Macrolia toglie il peso della pentola e calcola esattamente quanto hai mangiato.", ""),
+            ("Porzione", "La porzione esatta da tutta la pentola", "Registri la tua porzione a peso, a pezzi, in percentuale o il piatto intero. Se pesi il piatto insieme alla pentola, Macrolia toglie automaticamente il peso della pentola.", ""),
             ("Piano per domani", "Pianifichi, fai la spesa, mangi", "Già oggi inserisci cosa mangerai domani. Compri solo quello che serve e a mezzanotte il piano diventa la tua giornata.", ""),
-            ("Obiettivo", "Perdere, mantenere o aumentare il peso", "Quando raggiungi l'obiettivo, Macrolia passa da sola a «Mantenere il peso». Se la vita cambia, cambi semplicemente modalità. Il limite giornaliero segue l'equazione di Mifflin-St Jeor e le linee guida cliniche, con un ritmo sicuro.", ""),
-            ("Ristorante e bar", "Anche fuori sai cosa mangi", "Fotografi il piatto e l'IA riconosce cosa c'è, scegli un piatto e una porzione dall'elenco o ricopi le calorie dal menù. I valori a occhio sono segnati con ≈. Meglio approssimativo che niente.", ""),
+            ("Obiettivo", "Perdere, mantenere o aumentare il peso", "Quando raggiungi l'obiettivo, Macrolia passa automaticamente a «Mantenere il peso» e ricalcola i tuoi obiettivi giornalieri. Se dopo le feste, le vacanze o una gravidanza riprendi qualche chilo, con un tocco torni a «Perdere peso». Il limite giornaliero segue l'equazione di Mifflin-St Jeor e le linee guida cliniche, con un ritmo sicuro.", ""),
+            ("Ristorante e bar", "Anche fuori sai cosa mangi", "Tre modi: scegli un piatto e una porzione dall'elenco, inserisci le calorie dal menù oppure fotografi il piatto e l'IA stima automaticamente calorie e macro. I valori a occhio sono segnati con ≈. Meglio approssimativo che niente.", ""),
         ],
         alts=dict(label="Nuovo prodotto con foto dell'etichetta", rec="Ricette", cook="Porzione di un piatto cucinato", plan="Piano per domani", mode="Cambio di modalità", rest="Foto del piatto con IA"),
         more=[
@@ -322,10 +322,10 @@ NX.update({
         feats=[
             ("Produkty", "Z etykiety Twojego produktu", "Przepisujesz wartości na 100 g z opakowania albo po prostu robisz zdjęcie etykiety. Liczby zgadzają się z tym, co naprawdę jesz. Podstawowe produkty bez etykiety mają oficjalne wartości (USDA oraz szwajcarska i niemiecka baza danych), ze źródłem podanym przy każdym.", "📷 Zdjęcie etykiety z AI wypełnia pola za Ciebie"),
             ("Przepisy", "Twoja cyfrowa książka kucharska", "Przepisy z zeszytu babci, z książek kucharskich na półce i z ulubionych grup, wszystkie w jednym miejscu. Wpisujesz je raz i używasz zawsze.", ""),
-            ("Porcja", "Dokładna porcja z całego garnka", "Ważysz gotowe danie razem z garnkiem. Macrolia odejmuje garnek i liczy, ile dokładnie zjadłaś.", ""),
+            ("Porcja", "Dokładna porcja z całego garnka", "Swoją porcję zapisujesz na wagę, w kawałkach, procentowo albo jako całe danie. Jeśli ważysz danie razem z garnkiem, Macrolia automatycznie odejmie wagę garnka.", ""),
             ("Plan na jutro", "Planujesz, kupujesz, jesz", "Już dziś wpisujesz, co zjesz jutro. Kupujesz tylko to, czego potrzebujesz, a o północy plan staje się Twoim dniem.", ""),
-            ("Cel", "Odchudzanie, utrzymanie lub przybieranie na wadze", "Gdy osiągniesz cel, Macrolia sama przechodzi na „Utrzymać wagę”. Jeśli życie się zmieni, po prostu zmieniasz tryb. Dzienny limit wynika ze wzoru Mifflina-St Jeora i zaleceń klinicznych, w bezpiecznym tempie.", ""),
-            ("Restauracja i kawiarnia", "Także poza domem wiesz, co jesz", "Robisz zdjęcie talerza, a AI rozpoznaje, co na nim jest, wybierasz danie i porcję z listy albo przepisujesz kalorie z menu. Wartości na oko są oznaczone ≈. Lepiej w przybliżeniu niż wcale.", ""),
+            ("Cel", "Odchudzanie, utrzymanie lub przybieranie na wadze", "Gdy osiągniesz cel, Macrolia automatycznie przechodzi na „Utrzymać wagę” i przelicza Twoje dzienne cele. Jeśli po świętach, urlopie albo ciąży przybędzie kilogram czy dwa, jednym dotknięciem wracasz do trybu „Schudnąć”. Dzienny limit wynika ze wzoru Mifflina-St Jeora i zaleceń klinicznych, w bezpiecznym tempie.", ""),
+            ("Restauracja i kawiarnia", "Także poza domem wiesz, co jesz", "Trzy sposoby: wybierasz danie i porcję z listy, wpisujesz kalorie z menu albo robisz zdjęcie talerza, a AI automatycznie szacuje kalorie i makro. Wartości na oko są oznaczone ≈. Lepiej w przybliżeniu niż wcale.", ""),
         ],
         alts=dict(label="Nowy produkt ze zdjęcia etykiety", rec="Przepisy", cook="Porcja ugotowanego dania", plan="Plan na jutro", mode="Zmiana trybu", rest="Zdjęcie dania z AI"),
         more=[
@@ -374,10 +374,10 @@ NX.update({
         feats=[
             ("Producten", "Van het etiket van jouw product", "Neem de waarden per 100 g over van de verpakking of maak gewoon een foto van het etiket. De cijfers kloppen met wat je echt eet. Basisvoedingsmiddelen zonder etiket hebben officiële waarden (USDA en de Zwitserse en Duitse voedingsdatabanken), met bij elk de bron.", "📷 Een AI-foto van het etiket vult de velden voor je in"),
             ("Recepten", "Jouw digitale kookboek", "Recepten uit oma’s schrift, uit de kookboeken op de plank en uit je favoriete groepen, allemaal op één plek. Eén keer invoeren, altijd gebruiken.", ""),
-            ("Portie", "Je exacte portie uit de hele pan", "Weeg het klaargemaakte gerecht samen met de pan. Macrolia trekt de pan eraf en berekent precies hoeveel je hebt gegeten.", ""),
+            ("Portie", "Je exacte portie uit de hele pan", "Noteer je portie op gewicht, per stuk, in procenten of als het hele gerecht. Weeg je het gerecht samen met de pan, dan trekt Macrolia het gewicht van de pan automatisch af.", ""),
             ("Plan voor morgen", "Plannen, boodschappen doen, eten", "Vandaag al zet je erin wat je morgen eet. Je koopt alleen wat nodig is, en om middernacht wordt het plan je dag.", ""),
-            ("Doel", "Afvallen, gewicht behouden of aankomen", "Bereik je je doel, dan stapt Macrolia vanzelf over op ‘Gewicht behouden’. Verandert je leven, dan wissel je gewoon van modus. Je daglimiet volgt de Mifflin-St Jeor-formule en klinische richtlijnen, in een veilig tempo.", ""),
-            ("Restaurant en café", "Ook buiten de deur weet je wat je eet", "Maak een foto van je bord en AI herkent wat erop ligt, kies een gerecht en portie uit de lijst of neem de calorieën over van de menukaart. Geschatte waarden zijn gemarkeerd met ≈. Beter een schatting dan niets.", ""),
+            ("Doel", "Afvallen, gewicht behouden of aankomen", "Bereik je je doel, dan stapt Macrolia automatisch over op ‘Gewicht behouden’ en berekent je dagdoelen opnieuw. Komen er na de feestdagen, een vakantie of een zwangerschap een paar kilo bij, dan ga je met één tik terug naar ‘Afvallen’. Je daglimiet volgt de Mifflin-St Jeor-formule en klinische richtlijnen, in een veilig tempo.", ""),
+            ("Restaurant en café", "Ook buiten de deur weet je wat je eet", "Drie manieren: kies een gerecht en portie uit de lijst, neem de calorieën over van de menukaart of maak een foto van je bord en AI schat automatisch de calorieën en macro's. Geschatte waarden zijn gemarkeerd met ≈. Beter een schatting dan niets.", ""),
         ],
         alts=dict(label="Nieuw product met een foto van het etiket", rec="Recepten", cook="Portie van een gekookt gerecht", plan="Plan voor morgen", mode="Modus wisselen", rest="Foto van gerecht met AI"),
         more=[
@@ -429,10 +429,10 @@ NX.update({
         feats=[
             ("Produse", "De pe eticheta produsului tău", "Copiezi valorile la 100 g de pe ambalaj sau pur și simplu fotografiezi eticheta. Cifrele se potrivesc cu ce mănânci cu adevărat. Alimentele de bază fără etichetă au valori oficiale (USDA și bazele de date elvețiană și germană), cu sursa indicată la fiecare.", "📷 O fotografie a etichetei cu AI completează câmpurile în locul tău"),
             ("Rețete", "Cartea ta de bucate digitală", "Rețetele din caietul bunicii, din cărțile de bucate de pe raft și din grupurile tale preferate, toate într-un singur loc. Le introduci o dată și le folosești mereu.", ""),
-            ("Porție", "Porția exactă din toată oala", "Cântărești preparatul gata împreună cu oala. Macrolia scade oala și calculează exact cât ai mâncat.", ""),
+            ("Porție", "Porția exactă din toată oala", "Îți notezi porția după greutate, pe bucăți, procentual sau tot preparatul. Dacă îl cântărești împreună cu oala, Macrolia scade automat greutatea oalei.", ""),
             ("Planul de mâine", "Planifici, cumperi, mănânci", "Încă de azi notezi ce vei mânca mâine. Cumperi doar ce îți trebuie, iar la miezul nopții planul devine ziua ta.", ""),
-            ("Obiectiv", "Slăbire, menținere sau creștere în greutate", "Când ajungi la obiectiv, Macrolia trece singură pe „Menținerea greutății”. Dacă viața se schimbă, schimbi pur și simplu modul. Limita zilnică urmează formula Mifflin-St Jeor și recomandările clinice, într-un ritm sigur.", ""),
-            ("Restaurant și cafenea", "Și în oraș știi ce mănânci", "Fotografiezi farfuria, iar AI recunoaște ce e în ea, alegi un preparat și o porție din listă sau copiezi caloriile din meniu. Valorile din ochi sunt marcate cu ≈. Mai bine aproximativ decât deloc.", ""),
+            ("Obiectiv", "Slăbire, menținere sau creștere în greutate", "Când ajungi la obiectiv, Macrolia trece automat pe „Menținerea greutății” și îți recalculează obiectivele zilnice. Dacă după sărbători, concediu sau o sarcină mai pui un kilogram-două, cu o singură atingere revii la „Slăbire”. Limita zilnică urmează formula Mifflin-St Jeor și recomandările clinice, într-un ritm sigur.", ""),
+            ("Restaurant și cafenea", "Și în oraș știi ce mănânci", "Trei variante: alegi un preparat și o porție din listă, introduci caloriile din meniu sau fotografiezi farfuria, iar AI estimează automat caloriile și macro. Valorile din ochi sunt marcate cu ≈. Mai bine aproximativ decât deloc.", ""),
         ],
         alts=dict(label="Produs nou din fotografia etichetei", rec="Rețete", cook="Porție dintr-un preparat gătit", plan="Planul de mâine", mode="Schimbarea modului", rest="Fotografie a preparatului cu AI"),
         more=[
@@ -481,10 +481,10 @@ NX.update({
         feats=[
             ("Προϊόντα", "Από την ετικέτα του δικού σου προϊόντος", "Αντιγράφεις τις τιμές ανά 100 g από τη συσκευασία ή απλώς φωτογραφίζεις την ετικέτα. Οι αριθμοί συμφωνούν με ό,τι τρως πραγματικά. Τα βασικά τρόφιμα χωρίς ετικέτα έχουν επίσημες τιμές (USDA, η ελβετική και η γερμανική βάση δεδομένων), με την πηγή σε καθένα.", "📷 Μια φωτογραφία της ετικέτας με AI συμπληρώνει τα πεδία για σένα"),
             ("Συνταγές", "Το ψηφιακό σου βιβλίο μαγειρικής", "Οι συνταγές από το τετράδιο της γιαγιάς, από τα βιβλία μαγειρικής στο ράφι και από τις αγαπημένες σου ομάδες, όλες σε ένα μέρος. Τις καταχωρείς μία φορά και τις χρησιμοποιείς πάντα.", ""),
-            ("Μερίδα", "Η ακριβής μερίδα από όλη την κατσαρόλα", "Ζυγίζεις το έτοιμο φαγητό μαζί με την κατσαρόλα. Το Macrolia αφαιρεί την κατσαρόλα και υπολογίζει ακριβώς πόσο έφαγες.", ""),
+            ("Μερίδα", "Η ακριβής μερίδα από όλη την κατσαρόλα", "Καταγράφεις τη μερίδα σου κατά βάρος, σε κομμάτια, σε ποσοστό ή ολόκληρο το φαγητό. Αν ζυγίζεις το φαγητό μαζί με την κατσαρόλα, το Macrolia αφαιρεί αυτόματα το βάρος της.", ""),
             ("Πλάνο για αύριο", "Σχεδιάζεις, ψωνίζεις, τρως", "Από σήμερα σημειώνεις τι θα φας αύριο. Αγοράζεις μόνο ό,τι χρειάζεσαι και τα μεσάνυχτα το πλάνο γίνεται η μέρα σου.", ""),
-            ("Στόχος", "Απώλεια, διατήρηση ή αύξηση βάρους", "Όταν φτάσεις στον στόχο, το Macrolia περνά μόνο του σε «Διατήρηση βάρους». Αν αλλάξει η ζωή σου, απλώς αλλάζεις λειτουργία. Το ημερήσιο όριο ακολουθεί την εξίσωση Mifflin-St Jeor και τις κλινικές οδηγίες, με ασφαλή ρυθμό.", ""),
-            ("Εστιατόριο και καφετέρια", "Και έξω ξέρεις τι τρως", "Φωτογραφίζεις το πιάτο και το AI αναγνωρίζει τι έχει, διαλέγεις φαγητό και μερίδα από τη λίστα ή αντιγράφεις τις θερμίδες από το μενού. Οι τιμές «με το μάτι» σημειώνονται με ≈. Καλύτερα κατά προσέγγιση παρά τίποτα.", ""),
+            ("Στόχος", "Απώλεια, διατήρηση ή αύξηση βάρους", "Όταν φτάσεις στον στόχο, το Macrolia περνά αυτόματα σε «Διατήρηση βάρους» και υπολογίζει ξανά τους ημερήσιους στόχους σου. Αν μετά από γιορτές, διακοπές ή μια εγκυμοσύνη πάρεις κάποιο κιλό, με ένα άγγιγμα επιστρέφεις στην «Απώλεια βάρους». Το ημερήσιο όριο ακολουθεί την εξίσωση Mifflin-St Jeor και τις κλινικές οδηγίες, με ασφαλή ρυθμό.", ""),
+            ("Εστιατόριο και καφετέρια", "Και έξω ξέρεις τι τρως", "Τρεις τρόποι: διαλέγεις φαγητό και μερίδα από τη λίστα, αντιγράφεις τις θερμίδες από το μενού ή φωτογραφίζεις το πιάτο και το AI εκτιμά αυτόματα τις θερμίδες και τα μακροθρεπτικά. Οι τιμές «με το μάτι» σημειώνονται με ≈. Καλύτερα κατά προσέγγιση παρά τίποτα.", ""),
         ],
         alts=dict(label="Νέο προϊόν από φωτογραφία ετικέτας", rec="Συνταγές", cook="Μερίδα από μαγειρεμένο φαγητό", plan="Πλάνο για αύριο", mode="Αλλαγή λειτουργίας", rest="Φωτογραφία πιάτου με AI"),
         more=[
@@ -533,10 +533,10 @@ NX.update({
         feats=[
             ("Продукты", "С этикетки вашего продукта", "Перепишите значения на 100 г с упаковки или просто сфотографируйте этикетку. Цифры совпадают с тем, что вы действительно едите. Базовые продукты без этикетки имеют официальные значения (USDA, швейцарская и немецкая базы данных), у каждого указан источник.", "📷 Фото этикетки с ИИ заполнит поля за вас"),
             ("Рецепты", "Ваша электронная кулинарная книга", "Рецепты из бабушкиной тетради, из кулинарных книг на полке и из любимых групп, всё в одном месте. Вносите один раз и пользуетесь всегда.", ""),
-            ("Порция", "Точная порция из всей кастрюли", "Взвесьте готовое блюдо вместе с посудой. Macrolia вычтет вес кастрюли и посчитает, сколько именно вы съели.", ""),
+            ("Порция", "Точная порция из всей кастрюли", "Учитывайте свою порцию по весу, по кусочкам, в процентах или всё блюдо целиком. Если вы взвешиваете блюдо вместе с кастрюлей, Macrolia автоматически вычтет её вес.", ""),
             ("План на завтра", "Планируете, покупаете, едите", "Уже сегодня вносите, что будете есть завтра. Покупаете только нужное, а в полночь план становится вашим днём.", ""),
-            ("Цель", "Похудение, поддержание или набор веса", "Когда вы достигаете цели, Macrolia сама переходит на «Поддерживать вес». Если жизнь меняется, просто смените режим. Дневной лимит рассчитывается по формуле Миффлина-Сан Жеора и клиническим рекомендациям, в безопасном темпе.", ""),
-            ("Ресторан и кафе", "И вне дома вы знаете, что едите", "Сфотографируйте тарелку, и ИИ распознает, что на ней, выберите блюдо и порцию из списка или перепишите калории из меню. Значения на глаз отмечены ≈. Лучше приблизительно, чем никак.", ""),
+            ("Цель", "Похудение, поддержание или набор веса", "Когда вы достигаете цели, Macrolia автоматически переходит в режим «Поддерживать вес» и пересчитывает ваши дневные цели. Если после праздников, отпуска или беременности вернулась пара килограммов, одним касанием вы возвращаетесь к режиму «Похудеть». Дневной лимит рассчитывается по формуле Миффлина-Сан Жеора и клиническим рекомендациям, в безопасном темпе.", ""),
+            ("Ресторан и кафе", "И вне дома вы знаете, что едите", "Три способа: выберите блюдо и порцию из списка, перепишите калории из меню или сфотографируйте тарелку, и ИИ автоматически оценит калории и БЖУ. Значения на глаз отмечены ≈. Лучше приблизительно, чем никак.", ""),
         ],
         alts=dict(label="Новый продукт по фото этикетки", rec="Рецепты", cook="Порция готового блюда", plan="План на завтра", mode="Смена режима", rest="Фото блюда с ИИ"),
         more=[
@@ -585,10 +585,10 @@ NX.update({
         feats=[
             ("Продукти", "З етикетки вашого продукту", "Перепишіть значення на 100 г з упаковки або просто сфотографуйте етикетку. Цифри збігаються з тим, що ви справді їсте. Базові продукти без етикетки мають офіційні значення (USDA, швейцарська та німецька бази даних), у кожного вказано джерело.", "📷 Фото етикетки з ШІ заповнить поля за вас"),
             ("Рецепти", "Ваша електронна кулінарна книга", "Рецепти з бабусиного зошита, з кулінарних книг на полиці та з улюблених груп, усе в одному місці. Вносите один раз і користуєтеся завжди.", ""),
-            ("Порція", "Точна порція з усієї каструлі", "Зважте готову страву разом із посудом. Macrolia відніме вагу каструлі й порахує, скільки саме ви з’їли.", ""),
+            ("Порція", "Точна порція з усієї каструлі", "Враховуйте свою порцію за вагою, шматками, у відсотках або всю страву. Якщо ви зважуєте страву разом із каструлею, Macrolia автоматично відніме її вагу.", ""),
             ("План на завтра", "Плануєте, купуєте, їсте", "Уже сьогодні вносите, що їстимете завтра. Купуєте лише потрібне, а опівночі план стає вашим днем.", ""),
-            ("Ціль", "Схуднення, підтримка або набір ваги", "Коли ви досягаєте цілі, Macrolia сама переходить на «Підтримка ваги». Якщо життя змінюється, просто змініть режим. Денний ліміт розраховується за формулою Міффліна-Сан Жеора та клінічними рекомендаціями, у безпечному темпі.", ""),
-            ("Ресторан і кафе", "І поза домом ви знаєте, що їсте", "Сфотографуйте тарілку, і ШІ розпізнає, що на ній, виберіть страву й порцію зі списку або перепишіть калорії з меню. Значення на око позначені ≈. Краще приблизно, ніж ніяк.", ""),
+            ("Ціль", "Схуднення, підтримка або набір ваги", "Коли ви досягаєте цілі, Macrolia автоматично переходить у режим «Підтримка ваги» й перераховує ваші денні цілі. Якщо після свят, відпустки чи вагітності повернулася пара кілограмів, одним дотиком ви повертаєтеся до режиму «Схуднення». Денний ліміт розраховується за формулою Міффліна-Сан Жеора та клінічними рекомендаціями, у безпечному темпі.", ""),
+            ("Ресторан і кафе", "І поза домом ви знаєте, що їсте", "Три способи: виберіть страву й порцію зі списку, перепишіть калорії з меню або сфотографуйте тарілку, і ШІ автоматично оцінить калорії та БЖВ. Значення на око позначені ≈. Краще приблизно, ніж ніяк.", ""),
         ],
         alts=dict(label="Новий продукт за фото етикетки", rec="Рецепти", cook="Порція готової страви", plan="План на завтра", mode="Зміна режиму", rest="Фото страви з ШІ"),
         more=[
@@ -637,10 +637,10 @@ NX.update({
         feats=[
             ("Ürünler", "Kendi ürününüzün etiketinden", "100 g değerlerini ambalajdan yazın ya da sadece etiketin fotoğrafını çekin. Rakamlar gerçekten yediğinizle örtüşür. Etiketi olmayan temel gıdalar resmî değerlere sahiptir (USDA, İsviçre ve Alman gıda veri tabanları) ve her birinde kaynak belirtilir.", "📷 Etiketin yapay zekâ ile çekilen fotoğrafı alanları sizin yerinize doldurur"),
             ("Tarifler", "Dijital yemek kitabınız", "Büyükannenizin defterindeki, raftaki yemek kitaplarındaki ve sevdiğiniz gruplardaki tarifler tek bir yerde. Bir kez girin, her zaman kullanın.", ""),
-            ("Porsiyon", "Tüm tencereden tam porsiyonunuz", "Hazır yemeği tencereyle birlikte tartın. Macrolia tencereyi düşer ve tam olarak ne kadar yediğinizi hesaplar.", ""),
+            ("Porsiyon", "Tüm tencereden tam porsiyonunuz", "Porsiyonunuzu ağırlığa göre, parça olarak, yüzde olarak ya da yemeğin tamamı olarak girebilirsiniz. Yemeği tencereyle birlikte tartarsanız Macrolia tencerenin ağırlığını otomatik olarak düşer.", ""),
             ("Yarının planı", "Planlayın, alışveriş yapın, yiyin", "Yarın ne yiyeceğinizi bugünden girin. Yalnızca gerekeni alırsınız; gece yarısı plan sizin gününüz olur.", ""),
-            ("Hedef", "Kilo verme, koruma veya alma", "Hedefe ulaşınca Macrolia kendiliğinden “Kiloyu korumak” moduna geçer. Hayat değişirse modu değiştirmeniz yeterli. Günlük limit, Mifflin-St Jeor formülüne ve klinik önerilere göre, güvenli bir hızla hesaplanır.", ""),
-            ("Restoran ve kafe", "Dışarıda da ne yediğinizi bilin", "Tabağın fotoğrafını çekin ve yapay zekâ içinde ne olduğunu tanısın, listeden bir yemek ve porsiyon seçin ya da kalorileri menüden yazın. Göz kararı değerler ≈ ile işaretlenir. Yaklaşık değer, hiç yoktan iyidir.", ""),
+            ("Hedef", "Kilo verme, koruma veya alma", "Hedefe ulaşınca Macrolia otomatik olarak “Kiloyu korumak” moduna geçer ve günlük hedeflerinizi yeniden hesaplar. Bayramlardan, tatilden ya da hamilelikten sonra birkaç kilo geri gelirse tek dokunuşla “Kilo vermek” moduna dönersiniz. Günlük limit, Mifflin-St Jeor formülüne ve klinik önerilere göre, güvenli bir hızla hesaplanır.", ""),
+            ("Restoran ve kafe", "Dışarıda da ne yediğinizi bilin", "Üç yol var: listeden bir yemek ve porsiyon seçin, kalorileri menüden yazın ya da tabağın fotoğrafını çekin, yapay zekâ kalorileri ve makroları otomatik olarak tahmin etsin. Göz kararı değerler ≈ ile işaretlenir. Yaklaşık değer, hiç yoktan iyidir.", ""),
         ],
         alts=dict(label="Etiket fotoğrafından yeni ürün", rec="Tarifler", cook="Pişmiş yemekten porsiyon", plan="Yarının planı", mode="Mod değiştirme", rest="Yapay zekâ ile yemek fotoğrafı"),
         more=[
@@ -689,10 +689,10 @@ NX.update({
         feats=[
             ("Proizvodi", "Sa etikete vašeg proizvoda", "Prepišete vrednosti na 100 g sa pakovanja ili jednostavno fotografišete etiketu. Brojevi se poklapaju sa onim što zaista jedete. Osnovne namirnice bez etikete imaju zvanične vrednosti (USDA, švajcarska i nemačka baza podataka), sa navedenim izvorom kod svake.", "📷 AI fotografija etikete popunjava polja umesto vas"),
             ("Recepti", "Vaša digitalna kuvarica", "Recepti iz bakine sveske, iz kuvara na polici i iz omiljenih grupa, svi na jednom mestu. Unesete ih jednom i koristite uvek.", ""),
-            ("Porcija", "Tačna porcija iz cele šerpe", "Izmerite gotovo jelo zajedno sa posudom. Macrolia oduzme posudu i izračuna koliko ste tačno pojeli.", ""),
+            ("Porcija", "Tačna porcija iz cele šerpe", "Svoju porciju unosite po težini, na komade, u procentima ili celo jelo. Ako merite jelo zajedno sa posudom, Macrolia automatski oduzima težinu posude.", ""),
             ("Plan za sutra", "Planirate, kupujete, jedete", "Već danas unesete šta ćete jesti sutra. Kupujete samo ono što treba, a u ponoć plan postaje vaš dan.", ""),
-            ("Cilj", "Mršavljenje, održavanje ili povećanje težine", "Kad stignete do cilja, Macrolia sama prelazi na „Održavanje težine“. Ako se život promeni, samo promenite režim. Dnevni limit se računa po formuli Mifflin-St Jeor i kliničkim preporukama, bezbednim tempom.", ""),
-            ("Restoran i kafić", "I napolju znate šta jedete", "Fotografišete tanjir i AI prepozna šta je na njemu, izaberete jelo i porciju sa liste ili prepišete kalorije iz menija. Vrednosti od oka označene su sa ≈. Bolje približno nego nikako.", ""),
+            ("Cilj", "Mršavljenje, održavanje ili povećanje težine", "Kad stignete do cilja, Macrolia automatski prelazi na „Održavanje težine“ i ponovo izračunava vaše dnevne ciljeve. Ako se posle praznika, odmora ili trudnoće vrati koji kilogram, jednim dodirom se vraćate na „Mršavljenje“. Dnevni limit se računa po formuli Mifflin-St Jeor i kliničkim preporukama, bezbednim tempom.", ""),
+            ("Restoran i kafić", "I napolju znate šta jedete", "Tri načina: izaberete jelo i porciju sa liste, prepišete kalorije iz menija ili fotografišete tanjir i AI automatski proceni kalorije i makroe. Vrednosti od oka označene su sa ≈. Bolje približno nego nikako.", ""),
         ],
         alts=dict(label="Novi proizvod sa fotografije etikete", rec="Recepti", cook="Porcija skuvanog jela", plan="Plan za sutra", mode="Promena režima", rest="AI fotografija obroka"),
         more=[
