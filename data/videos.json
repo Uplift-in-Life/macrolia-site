@@ -1,11 +1,33 @@
 {
   "_how": "Only approved videos go here (Jordanka's yes). A language without an entry shows no slot. File = assets/video/<file>.mp4 + <file>.jpg (poster), dur = length shown on the page. New version = new file name (phones cache). Texts per language: 'vid' in build.py N / texts_i18n.py NX.",
   "top": [
-    {"id": "broshura", "files": {}}
+    {
+      "id": "broshura",
+      "files": {
+        "bg": {
+          "file": "broshura-bg-2512-1843",
+          "dur": "3:08"
+        }
+      }
+    }
   ],
   "life": [
-    {"id": "sled-bebeto", "files": {}},
-    {"id": "vecherya-navan", "files": {}},
-    {"id": "godinite", "files": {}}
+    {
+      "id": "sled-bebeto",
+      "files": {}
+    },
+    {
+      "id": "vecherya-navan",
+      "files": {
+        "bg": {
+          "file": "vecherya-navan-bg-2412-2130",
+          "dur": "0:33"
+        }
+      }
+    },
+    {
+      "id": "godinite",
+      "files": {}
+    }
   ]
 }

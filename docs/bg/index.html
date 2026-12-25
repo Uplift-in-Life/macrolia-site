@@ -24,11 +24,12 @@
 <div class="eyebrow">Скоро в Google Play</div>
 <h1>Не още една диета.<span>Твоята система за цял живот.</span></h1>
 <p class="lead">Macrolia смята калориите и макросите точно от етикета на продукта, който държите в ръка. Въвеждате го веднъж и всеки ден, всяка рецепта и всяка порция са верни години напред.</p>
-<div class="btns"><a class="btn pri" href="#how">Вижте как работи</a></div>
+<div class="btns"><a class="btn pri" href="#how">Вижте как работи</a><a class="btn sec" href="#video">Гледайте видеото</a></div>
 </div>
 <div class="heroArt"><div class="phone"><img src="../img/bg/day.webp" alt="Дневният калкулатор в Macrolia" width="600" height="1154"></div>
 <div class="label" aria-hidden="true"><b>Хранителна стойност на 100 г</b><p><span>Енергия</span><span>51 kcal</span></p><p><span>Мазнини</span><span>1,8 г</span></p><p><span>Въглехидрати</span><span>4,0 г</span></p><p><span>Белтъчини</span><span>4,6 г</span></p><p><span>Сол</span><span>0,17 г</span></p><small>Кисело мляко 1,8%: от етикета направо в приложението</small></div></div>
 </section>
+<section id="video" class="vtop"><div class="vid"><a class="play" href="../video/broshura-bg-2512-1843.mp4" data-video aria-label="Пуснете видеото: Macrolia накратко"><img src="../video/broshura-bg-2512-1843.jpg" alt="" width="720" height="1280" loading="lazy"><span class="pbtn" aria-hidden="true">3:08</span></a><div><div class="eyebrow">Видео</div><h2 style="margin-top:8px">Macrolia накратко</h2><p>Какво следи приложението, как въвеждате продукти, рецепти и порции и как да започнете.</p></div></div></section>
 </div>
 <section class="band"><div class="w">
 <div class="eyebrow">Защо Macrolia</div>
@@ -54,6 +55,7 @@
 <h2 style="margin-top:8px">За всяка, която иска да остане в режим</h2>
 <div class="who"><div><small>Уморената от йо-йо</small><q>Йо-йо не идва от режима. Идва, когато спреш.</q></div><div><small>Младата майка</small><q>След бебето пак влизаш в режим.</q></div><div><small>Жената над 50</small><q>Годините не са причина да се откажеш.</q></div><div><small>Пътуващата и забързаната</small><q>И в ресторанта знаеш какво да поръчаш.</q></div><div><small>Точната</small><q>Който точно спазва плана, получава точен резултат.</q></div></div>
 </section>
+<section id="life" style="padding-top:0"><div class="eyebrow">Macrolia в живота</div><h2 style="margin-top:8px">Животът се променя, режимът остава</h2><div class="life"><div><a class="play" href="../video/vecherya-navan-bg-2412-2130.mp4" data-video aria-label="Пуснете видеото: Вечеря навън"><img src="../video/vecherya-navan-bg-2412-2130.jpg" alt="" width="720" height="1280" loading="lazy"><span class="pbtn" aria-hidden="true">0:33</span></a><h3>Вечеря навън</h3><q>Без забранени храни – просто знаеш колко се вписва в деня ти.</q></div></div><p class="ainote">Сцените с хора са създадени с изкуствен интелект и са илюстрация.</p></section>
 <section style="padding-top:0"><div class="two">
 <div><h3>Вашите данни са само Ваши</h3><p>Всичко остава на телефона Ви. Без регистрация, без реклами и проследяване. Снимката за AI анализ се изпраща само за изчислението и не се пази. Можете да запазите резервно копие и да пренесете данните си на нов телефон.</p></div>
 <div><h3>Абонамент</h3><p>Месечен или годишен абонамент, и двата със 7 дни безплатно. Отказвате по всяко време в Google Play.</p><p>На 14 езика, със светла и тъмна тема.</p></div>
@@ -62,7 +64,12 @@
 <h2>Въпроси</h2>
 <div class="faq"><details><summary>Кога излиза приложението?</summary><p>Подготвяме пускането в Google Play. Пишете ни и ще Ви кажем, когато е готово.</p></details><details><summary>Има ли версия за iPhone?</summary><p>Засега само за Android.</p></details><details><summary>Защо няма скенер за баркод?</summary><p>Базите с баркодове се попълват от потребители и често са грешни или остарели. В Macrolia въвеждате етикета на Вашия продукт веднъж, а основните храни без етикет са с официални стойности. Затова числата са точни.</p></details><details><summary>Колко AI снимки мога да направя?</summary><p>60 AI снимки на месец: 40 за етикети и 20 за ястия. В 7-те дни безплатен пробен период имате 10.</p></details></div>
 </section>
-</main>
+</main><script>
+document.addEventListener("click",function(e){var a=e.target.closest("a[data-video]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+var v=document.createElement("video");v.src=a.href;v.poster=a.querySelector("img").src;v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");
+v.className="playing";a.replaceWith(v);v.focus();v.play().catch(function(){})});
+document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(o){if(o!==e.target)o.pause()})},true);
+</script>
 <footer>
 <div class="links"><a href="../bg/privacy/">Политика за поверителност</a><a href="../bg/terms/">Условия за ползване</a><a href="mailto:support@upliftinlife.com">support@upliftinlife.com</a></div>
 <p>Macrolia не е медицинско изделие. Ако сте над 65 години, бременна, имате заболяване или приемате лекарства, консултирайте се с лекар, преди да промените храненето си.</p>
