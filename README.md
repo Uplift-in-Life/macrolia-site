@@ -10,8 +10,17 @@ Rebuild after changing texts or images (needs Python 3 + Pillow):
 
 The home page (Bulgarian in `N` in build.py, the other 13 languages in `texts_i18n.py`) uses app screens from `assets/shots/<lang>/`,
 rendered with the app's preview (`./gradlew --offline -p preview shots --args=site`, local "site-*"
-scenes) and cropped to 600×1154 WebP. `JANUARY = False` keeps the founder story and the videos
-(`assets/video/`) out of the published site until the company exists (January 2027).
+scenes) and cropped to 600×1154 WebP. `JANUARY = False` keeps the founder story out of the published site until the company exists (January 2027).
+
+## Videos (`data/videos.json`)
+
+The home page shows the video brochure under the hero and the "Macrolia в живота" stories below the target groups,
+per language. `data/videos.json` lists ONLY videos Jordanka approved; a language without one shows no slot. Each entry
+needs `assets/video/<file>.mp4` (720×1280 H.264, `+faststart`) and `<file>.jpg` (poster, no text that clashes with
+the hero), plus the language's `vid` texts in `N` / `NX`. The page loads only the poster; the video file loads after a
+tap. A new version always gets a new file name (phones cache). For a preview with candidates, point
+`MACROLIA_VIDEOS` at another JSON file and build into a copy of the repo; never commit unapproved videos (the repo is public).
+upliftinlife.com plays the same files from macrolia.app (its `MACROLIA_VIDEO` in build.py).
 
 ## The app's remote settings (`app-config.json`)
 
