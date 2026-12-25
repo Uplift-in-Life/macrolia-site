@@ -118,6 +118,11 @@ T = {
 # the anonymous founder story and the videos are ready but not published before that.
 JANUARY = False
 
+# Videos on the home page (Дани 2026-12-25): the video brochure at the top, then the "Macrolia в живота" stories.
+# data/videos.json lists only APPROVED videos per language; a language without one shows no slot at all.
+# MACROLIA_VIDEOS=<other json> builds a preview with candidates (into a copy of the repo; never commit unapproved videos).
+VIDEOS = json.load(open(os.environ.get("MACROLIA_VIDEOS") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "videos.json"), encoding="utf-8"))
+
 # Texts of the new home page. A language without an entry here still gets the first, simple page (T).
 N = {
     "bg": dict(
@@ -168,6 +173,16 @@ N = {
         video="Видео", video_h="След бебето",
         video_p="Животът се променя, режимът остава. Една смяна на режима и сте отново на път.",
         video_tag="AI анимация · илюстрация",
+        vid=dict(
+            play="Пуснете видеото",
+            top=dict(broshura=("Видео", "Macrolia накратко",
+                               "Какво следи приложението, как въвеждате продукти, рецепти и порции и как да започнете.")),
+            life_eyebrow="Macrolia в живота", life_h="Животът се променя, режимът остава",
+            life={"sled-bebeto": ("След бебето", "След бебето пак влизаш в режим."),
+                  "vecherya-navan": ("Вечеря навън", "Без забранени храни – просто знаеш колко се вписва в деня ти."),
+                  "godinite": ("Годините", "Годините не са причина да се откажеш.")},
+            ai_note="Сцените с хора са създадени с изкуствен интелект и са илюстрация.",
+        ),
         story="Как започна всичко", story_big="25 кг", story_small="за 7 месеца",
         story_p="Macrolia започна като една Excel таблица. С нея създателката на приложението свали 25 кг за 7 месеца и задържа резултата. Таблицата стана приложение, за да може същата система да помогне и на други.",
         story_disc="Резултатите са различни при всеки човек.",
@@ -258,7 +273,18 @@ details.lang a:hover{background:var(--tint)}
 .who small{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .who q{display:block;font-size:20px;font-weight:700;line-height:1.3;margin-top:6px}
 .vid{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
-.vid video{width:280px;max-width:100%;aspect-ratio:9/16;border-radius:22px;background:var(--deep);display:block}
+video.playing{width:100%;aspect-ratio:9/16;border-radius:22px;background:#000;display:block}
+.vid>a,.vid>video.playing{width:280px;max-width:100%}
+.vtop{padding-top:8px}
+.play{position:relative;display:block;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--deep);box-shadow:0 14px 34px rgba(22,63,48,.18)}
+.play img{width:100%;height:100%;object-fit:cover;display:block}
+.pbtn{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(31,92,67,.94);color:#fff;font-size:15px;font-weight:700;padding:8px 14px 8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.28);font-variant-numeric:tabular-nums}
+.pbtn::before{content:"";border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+.play:hover .pbtn{background:#1f5c43}
+.life{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,260px));gap:24px;margin-top:28px}
+.life h3{font-size:20px;margin:14px 0 4px}
+.life q{display:block;margin:0;color:var(--mut);font-size:16px}
+.ainote{font-size:14px;color:var(--mut);margin:18px 0 0}
 .vid p{color:var(--mut);margin:10px 0 0;max-width:30em}
 .tag{display:inline-block;font-size:13px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-top:12px}
 .story{background:var(--tint);border-radius:28px;padding:40px clamp(20px,4vw,48px);display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start}
@@ -297,10 +323,12 @@ footer p{margin:0 0 10px;max-width:48em;font-size:14px}
 .feat{gap:24px}.feat:nth-child(even) .shot{order:0}
 .heroArt{max-width:270px}.label{left:-14px;width:165px;font-size:12px}
 .more{grid-template-columns:1fr}
-.vid video{width:240px;margin:0 auto}
+.vid>a,.vid>video.playing{width:240px;margin:0 auto}
+.vtop .vid>div{order:-1}
+.life{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.life:has(>div:only-child){grid-template-columns:minmax(0,240px)}.life h3{font-size:17px}.life q{font-size:15px}.pbtn{left:8px;bottom:8px;font-size:14px;padding:6px 11px 6px 10px}
 section{padding-block:40px}
 .hero1{padding:32px 20px}.hero1 img.icon{width:96px;height:96px;border-radius:22px;order:-1}.shots img{width:62vw}}
-@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-1px)}.play img{transition:transform .3s}.play:hover img{transform:scale(1.02)}}
 """
 
 
@@ -353,6 +381,50 @@ def phone(src, alt, w=600, h=1154, lazy=True):
     return f'<div class="phone"><img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}"{" loading=\"lazy\"" if lazy else ""}></div>'
 
 
+def videos(lang, group):
+    """The approved videos of this language in a group ("top" or "life"): [(id, {"file", "dur"})]."""
+    return [(v["id"], v["files"][lang]) for v in VIDEOS[group] if lang in v.get("files", {})]
+
+
+def player(up, f, label):
+    """Click-to-load video: only the poster loads with the page, the video file only after a tap.
+    Without JavaScript the link opens the video file itself."""
+    return (f'<a class="play" href="{up}video/{f["file"]}.mp4" data-video aria-label="{html.escape(label)}">'
+            f'<img src="{up}video/{f["file"]}.jpg" alt="" width="720" height="1280" loading="lazy">'
+            f'<span class="pbtn" aria-hidden="true">{f["dur"]}</span></a>')
+
+
+# Swaps the poster for the real video on tap; one video plays at a time.
+VIDEO_JS = """<script>
+document.addEventListener("click",function(e){var a=e.target.closest("a[data-video]");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+var v=document.createElement("video");v.src=a.href;v.poster=a.querySelector("img").src;v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");
+v.className="playing";a.replaceWith(v);v.focus();v.play().catch(function(){})});
+document.addEventListener("play",function(e){document.querySelectorAll("video").forEach(function(o){if(o!==e.target)o.pause()})},true);
+</script>"""
+
+
+def video_sections(lang, up):
+    """(top, life, has_any): the brochure block under the hero and the "Macrolia в живота" block."""
+    top_v, life_v = videos(lang, "top"), videos(lang, "life")
+    if not (top_v or life_v):
+        return "", "", False
+    x = N[lang].get("vid")
+    if not x:
+        raise SystemExit(f"data/videos.json has videos for '{lang}' but N['{lang}'] has no 'vid' texts")
+    top = ""
+    for i, (vid, f) in enumerate(top_v):
+        eb, h, p = x["top"][vid]
+        top += (f'<section{" id=\"video\"" if i == 0 else ""} class="vtop"><div class="vid">{player(up, f, x["play"] + ": " + h)}'
+                f'<div><div class="eyebrow">{eb}</div><h2 style="margin-top:8px">{h}</h2><p>{p}</p></div></div></section>\n')
+    life = ""
+    if life_v:
+        cards = "".join(f'<div>{player(up, f, x["play"] + ": " + x["life"][vid][0])}<h3>{x["life"][vid][0]}</h3><q>{x["life"][vid][1]}</q></div>'
+                        for vid, f in life_v)
+        life = (f'<section id="life" style="padding-top:0"><div class="eyebrow">{x["life_eyebrow"]}</div>'
+                f'<h2 style="margin-top:8px">{x["life_h"]}</h2><div class="life">{cards}</div><p class="ainote">{x["ai_note"]}</p></section>\n')
+    return top, life, True
+
+
 def home_new(lang):
     n, t = N[lang], T[lang]
     depth = 1 if LANGS[lang]["dir"] else 0
@@ -367,14 +439,11 @@ def home_new(lang):
     more = "".join(f"<div><h3>{h}</h3><p>{p}</p></div>" for h, p in n["more"])
     who = "".join(f"<div><small>{a}</small><q>{b}</q></div>" for a, b in n["groups"])
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in n["faq"])
-    video_btn = f'<a class="btn sec" href="#video">{n["video_btn"]}</a>' if JANUARY else ""
+    vtop, vlife, has_video = video_sections(lang, up)
+    video_btn = f'<a class="btn sec" href="#video">{n["video_btn"]}</a>' if vtop else ""
     january = ""
     if JANUARY:
-        january = f"""<section id="video" style="padding-top:0"><div class="vid">
-<video src="{up}video/sled-bebeto-{lang}.mp4" poster="{up}video/sled-bebeto-{lang}.jpg" controls muted playsinline preload="none"></video>
-<div><div class="eyebrow">{n['video']}</div><h2 style="margin-top:8px">{n['video_h']}</h2><p>{n['video_p']}</p><span class="tag">{n['video_tag']}</span></div>
-</div></section>
-<section style="padding-top:0"><div class="story">
+        january = f"""<section style="padding-top:0"><div class="story">
 <div class="big">{n['story_big']}<small>{n['story_small']}</small></div>
 <div><div class="eyebrow">{n['story']}</div><p>{n['story_p']}</p><p class="disc">{n['story_disc']}</p></div>
 </div></section>
@@ -390,7 +459,7 @@ def home_new(lang):
 <div class="heroArt">{phone(sh + "day.webp", n["hero_alt"], lazy=False)}
 <div class="label" aria-hidden="true"><b>{n['label']['t']}</b>{lab}<small>{n['label']['note']}</small></div></div>
 </section>
-</div>
+{vtop}</div>
 <section class="band"><div class="w">
 <div class="eyebrow">{n['why']}</div>
 <p>{n['yoyo_a']} <em>{n['yoyo_b']}</em></p>
@@ -409,7 +478,7 @@ def home_new(lang):
 <h2 style="margin-top:8px">{n['who_h']}</h2>
 <div class="who">{who}</div>
 </section>
-{january}<section style="padding-top:0"><div class="two">
+{vlife}{january}<section style="padding-top:0"><div class="two">
 <div><h3>{n['data_h']}</h3><p>{n['data']}</p></div>
 <div><h3>{n['sub_h']}</h3><p>{n['sub']}</p><p>{n['langs']}</p></div>
 </div></section>
@@ -418,6 +487,8 @@ def home_new(lang):
 <div class="faq">{faq}</div>
 </section>
 </main>"""
+    if has_video:
+        body += VIDEO_JS
     return page(lang, depth, t["title"], t["desc"], body, LANGS[lang]["dir"])
 
 
@@ -513,10 +584,11 @@ def main():
             # app screens rendered from the app's preview (assets/shots/<lang>/, see README)
             for f in sorted(os.listdir(os.path.join(ASSETS, "shots", lang))):
                 shutil.copy(os.path.join(ASSETS, "shots", lang, f), os.path.join(OUT, "img", lang, f))
-            if JANUARY:
+            # only the approved videos of this language (data/videos.json)
+            for _, f in videos(lang, "top") + videos(lang, "life"):
                 os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
                 for ext in ("mp4", "jpg"):
-                    shutil.copy(os.path.join(ASSETS, "video", f"sled-bebeto-{lang}.{ext}"), os.path.join(OUT, "video"))
+                    shutil.copy(os.path.join(ASSETS, "video", f"{f['file']}.{ext}"), os.path.join(OUT, "video"))
             write(c["dir"] + "index.html", home_new(lang))
         else:
             for n in range(1, 9):
