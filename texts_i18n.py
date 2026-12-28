@@ -47,7 +47,7 @@ NX = {
     "en": dict(
         soon="Coming soon to Google Play",
         h1a="Not another diet.", h1b="Your system for life.",
-        lead="Macrolia counts calories and macros exactly from the label of the product in your hand. Enter it once, and every day, every recipe and every portion is right for years to come.",
+        lead="The Macrolia app helps you lose weight at a safe pace, down to the weight you want, and then keep it there.",
         how_btn="See how it works", video_btn="Watch the video",
         label=dict(t="Nutrition facts per 100 g", rows=[("Energy", "51 kcal"), ("Fat", "1.8 g"), ("Carbohydrate", "4.0 g"), ("Protein", "4.6 g"), ("Salt", "0.17 g")],
                    note="Yogurt 1.8%: straight from the label into the app"),
@@ -99,7 +99,7 @@ NX = {
     "de": dict(
         soon="Bald bei Google Play",
         h1a="Nicht noch eine Diät.", h1b="Ihr System fürs Leben.",
-        lead="Macrolia berechnet Kalorien und Makros genau vom Etikett des Produkts, das Sie in der Hand halten. Einmal eingeben, und jeder Tag, jedes Rezept und jede Portion stimmen über Jahre.",
+        lead="Die App Macrolia hilft Ihnen, in einem sicheren Tempo bis zu Ihrem Wunschgewicht abzunehmen und es danach zu halten.",
         how_btn="So funktioniert es", video_btn="Video ansehen",
         label=dict(t="Nährwerte pro 100 g", rows=[("Energie", "51 kcal"), ("Fett", "1,8 g"), ("Kohlenhydrate", "4,0 g"), ("Eiweiß", "4,6 g"), ("Salz", "0,17 g")],
                    note="Joghurt 1,8 %: vom Etikett direkt in die App"),
@@ -154,7 +154,7 @@ NX.update({
     "es": dict(
         soon="Muy pronto en Google Play",
         h1a="No es otra dieta.", h1b="Es tu sistema para toda la vida.",
-        lead="Macrolia calcula las calorías y los macros exactamente a partir de la etiqueta del producto que tienes en la mano. Lo introduces una vez y cada día, cada receta y cada ración son correctos durante años.",
+        lead="La app Macrolia te ayuda a perder peso a un ritmo seguro hasta el peso que deseas y, después, a mantenerlo.",
         how_btn="Mira cómo funciona", video_btn="Ver el vídeo",
         label=dict(t="Información nutricional por 100 g", rows=[("Valor energético", "51 kcal"), ("Grasas", "1,8 g"), ("Hidratos de carbono", "4,0 g"), ("Proteínas", "4,6 g"), ("Sal", "0,17 g")],
                    note="Yogur 1,8 %: de la etiqueta directamente a la app"),
@@ -206,7 +206,7 @@ NX.update({
     "fr": dict(
         soon="Bientôt sur Google Play",
         h1a="Pas un régime de plus.", h1b="Votre système pour la vie.",
-        lead="Macrolia calcule les calories et les macros exactement à partir de l'étiquette du produit que vous avez en main. Vous le saisissez une fois, et chaque journée, chaque recette et chaque portion sont justes pendant des années.",
+        lead="L'application Macrolia vous aide à perdre du poids à un rythme sûr jusqu'au poids que vous souhaitez, puis à le maintenir.",
         how_btn="Voir comment ça marche", video_btn="Voir la vidéo",
         label=dict(t="Valeurs nutritionnelles pour 100 g", rows=[("Énergie", "51 kcal"), ("Matières grasses", "1,8 g"), ("Glucides", "4,0 g"), ("Protéines", "4,6 g"), ("Sel", "0,17 g")],
                    note="Yaourt 1,8 % : de l'étiquette directement dans l'app"),
@@ -258,7 +258,7 @@ NX.update({
     "it": dict(
         soon="Presto su Google Play",
         h1a="Non l'ennesima dieta.", h1b="Il tuo sistema per la vita.",
-        lead="Macrolia calcola calorie e macro esattamente dall'etichetta del prodotto che hai in mano. Lo inserisci una volta e ogni giorno, ogni ricetta e ogni porzione sono giusti per anni.",
+        lead="L'app Macrolia ti aiuta a perdere peso a un ritmo sicuro fino al peso che desideri e poi a mantenerlo.",
         how_btn="Scopri come funziona", video_btn="Guarda il video",
         label=dict(t="Valori nutrizionali per 100 g", rows=[("Energia", "51 kcal"), ("Grassi", "1,8 g"), ("Carboidrati", "4,0 g"), ("Proteine", "4,6 g"), ("Sale", "0,17 g")],
                    note="Yogurt 1,8%: dall'etichetta direttamente nell'app"),
@@ -310,7 +310,7 @@ NX.update({
     "pl": dict(
         soon="Już wkrótce w Google Play",
         h1a="Nie kolejna dieta.", h1b="Twój system na całe życie.",
-        lead="Macrolia liczy kalorie i makro dokładnie z etykiety produktu, który trzymasz w ręce. Wpisujesz go raz, a każdy dzień, każdy przepis i każda porcja są policzone poprawnie na lata.",
+        lead="Aplikacja Macrolia pomaga ci schudnąć w bezpiecznym tempie do wagi, którą chcesz osiągnąć, a potem ją utrzymać.",
         how_btn="Zobacz, jak to działa", video_btn="Obejrzyj film",
         label=dict(t="Wartość odżywcza w 100 g", rows=[("Wartość energetyczna", "51 kcal"), ("Tłuszcz", "1,8 g"), ("Węglowodany", "4,0 g"), ("Białko", "4,6 g"), ("Sól", "0,17 g")],
                    note="Jogurt 1,8%: z etykiety prosto do aplikacji"),
@@ -362,7 +362,7 @@ NX.update({
     "nl": dict(
         soon="Binnenkort in Google Play",
         h1a="Niet weer een dieet.", h1b="Jouw systeem voor het leven.",
-        lead="Macrolia berekent calorieën en macro’s precies vanaf het etiket van het product dat je in je hand hebt. Je voert het één keer in, en elke dag, elk recept en elke portie klopt jarenlang.",
+        lead="De app Macrolia helpt je in een veilig tempo af te vallen tot het gewicht dat je wilt, en het daarna vast te houden.",
         how_btn="Zo werkt het", video_btn="Bekijk de video",
         label=dict(t="Voedingswaarde per 100 g", rows=[("Energie", "51 kcal"), ("Vetten", "1,8 g"), ("Koolhydraten", "4,0 g"), ("Eiwitten", "4,6 g"), ("Zout", "0,17 g")],
                    note="Yoghurt 1,8%: van het etiket meteen in de app"),
@@ -417,7 +417,7 @@ NX.update({
     "ro": dict(
         soon="În curând pe Google Play",
         h1a="Nu încă o dietă.", h1b="Sistemul tău pentru toată viața.",
-        lead="Macrolia calculează caloriile și macro exact de pe eticheta produsului pe care îl ții în mână. Îl introduci o singură dată, iar fiecare zi, fiecare rețetă și fiecare porție sunt corecte ani de zile.",
+        lead="Aplicația Macrolia te ajută să slăbești într-un ritm sigur până la greutatea dorită și apoi să o menții.",
         how_btn="Vezi cum funcționează", video_btn="Vezi videoclipul",
         label=dict(t="Valori nutriționale la 100 g", rows=[("Valoare energetică", "51 kcal"), ("Grăsimi", "1,8 g"), ("Glucide", "4,0 g"), ("Proteine", "4,6 g"), ("Sare", "0,17 g")],
                    note="Iaurt 1,8%: de pe etichetă direct în aplicație"),
@@ -469,7 +469,7 @@ NX.update({
     "el": dict(
         soon="Σύντομα στο Google Play",
         h1a="Όχι άλλη μία δίαιτα.", h1b="Το δικό σου σύστημα για μια ζωή.",
-        lead="Το Macrolia υπολογίζει θερμίδες και μακροθρεπτικά ακριβώς από την ετικέτα του προϊόντος που κρατάς στο χέρι. Το καταχωρείς μία φορά και κάθε μέρα, κάθε συνταγή και κάθε μερίδα είναι σωστές για χρόνια.",
+        lead="Η εφαρμογή Macrolia σε βοηθά να χάσεις βάρος με ασφαλή ρυθμό, μέχρι να φτάσεις στο βάρος που θέλεις, και μετά να το διατηρήσεις.",
         how_btn="Δες πώς λειτουργεί", video_btn="Δες το βίντεο",
         label=dict(t="Διατροφική αξία ανά 100 g", rows=[("Ενέργεια", "51 kcal"), ("Λιπαρά", "1,8 g"), ("Υδατάνθρακες", "4,0 g"), ("Πρωτεΐνες", "4,6 g"), ("Αλάτι", "0,17 g")],
                    note="Γιαούρτι 1,8%: από την ετικέτα κατευθείαν στην εφαρμογή"),
@@ -521,7 +521,7 @@ NX.update({
     "ru": dict(
         soon="Скоро в Google Play",
         h1a="Не очередная диета.", h1b="Ваша система на всю жизнь.",
-        lead="Macrolia считает калории и БЖУ точно по этикетке продукта, который вы держите в руках. Вы вносите его один раз, и каждый день, каждый рецепт и каждая порция считаются верно годами.",
+        lead="Приложение Macrolia помогает вам похудеть в безопасном темпе до желаемого веса, а потом удержать его.",
         how_btn="Как это работает", video_btn="Смотреть видео",
         label=dict(t="Пищевая ценность на 100 г", rows=[("Энергия", "51 ккал"), ("Жиры", "1,8 г"), ("Углеводы", "4,0 г"), ("Белки", "4,6 г"), ("Соль", "0,17 г")],
                    note="Йогурт 1,8%: с этикетки прямо в приложение"),
@@ -573,7 +573,7 @@ NX.update({
     "uk": dict(
         soon="Незабаром у Google Play",
         h1a="Не чергова дієта.", h1b="Ваша система на все життя.",
-        lead="Macrolia рахує калорії та БЖВ точно за етикеткою продукту, який ви тримаєте в руках. Ви вносите його один раз, і кожен день, кожен рецепт і кожна порція рахуються правильно роками.",
+        lead="Застосунок Macrolia допомагає вам схуднути в безпечному темпі до бажаної ваги, а потім утримати її.",
         how_btn="Як це працює", video_btn="Дивитися відео",
         label=dict(t="Харчова цінність на 100 г", rows=[("Енергія", "51 ккал"), ("Жири", "1,8 г"), ("Вуглеводи", "4,0 г"), ("Білки", "4,6 г"), ("Сіль", "0,17 г")],
                    note="Йогурт 1,8%: з етикетки просто в застосунок"),
@@ -625,7 +625,7 @@ NX.update({
     "tr": dict(
         soon="Yakında Google Play'de",
         h1a="Bir diyet daha değil.", h1b="Ömür boyu sizin sisteminiz.",
-        lead="Macrolia, kalorileri ve makroları elinizdeki ürünün etiketinden birebir hesaplar. Bir kez girersiniz; her gün, her tarif ve her porsiyon yıllarca doğru hesaplanır.",
+        lead="Macrolia uygulaması, güvenli bir tempoda istediğiniz kiloya kadar zayıflamanıza ve ardından bu kiloyu korumanıza yardımcı olur.",
         how_btn="Nasıl çalıştığını görün", video_btn="Videoyu izleyin",
         label=dict(t="100 g için besin değerleri", rows=[("Enerji", "51 kcal"), ("Yağ", "1,8 g"), ("Karbonhidrat", "4,0 g"), ("Protein", "4,6 g"), ("Tuz", "0,17 g")],
                    note="Yoğurt %1,8: etiketten doğrudan uygulamaya"),
@@ -677,7 +677,7 @@ NX.update({
     "sr": dict(
         soon="Uskoro na Google Play",
         h1a="Nije još jedna dijeta.", h1b="Vaš sistem za ceo život.",
-        lead="Macrolia računa kalorije i makroe tačno sa etikete proizvoda koji držite u ruci. Unesete ga jednom i svaki dan, svaki recept i svaka porcija su tačni godinama.",
+        lead="Aplikacija Macrolia vam pomaže da smršate bezbednim tempom do željene težine, a zatim da je zadržite.",
         how_btn="Pogledajte kako radi", video_btn="Pogledajte video",
         label=dict(t="Nutritivna vrednost na 100 g", rows=[("Energija", "51 kcal"), ("Masti", "1,8 g"), ("Ugljeni hidrati", "4,0 g"), ("Proteini", "4,6 g"), ("So", "0,17 g")],
                    note="Jogurt 1,8%: sa etikete pravo u aplikaciju"),
