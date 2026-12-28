@@ -82,6 +82,7 @@ video.v{border-radius:24px;background:#000}
 .bigplay .tri{border-width:14px 0 14px 23px;margin-left:6px}
 .play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#1f5c43;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px}
 .screens{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.screens.n8{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .scr{margin:0;background:linear-gradient(#e3f1e6,#cfe7d6);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .scr img{width:100%;aspect-ratio:540/620;object-fit:cover;object-position:top}
 .scr div{background:var(--paper);padding:16px 18px 20px;flex:1}
@@ -98,10 +99,12 @@ video.v{border-radius:24px;background:#000}
 .life small{display:block;font-size:14px;font-weight:700;color:var(--ac);margin-top:14px}
 .life q{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px}
 .ainote{font-size:14px;color:var(--mut);margin-top:16px}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:28px}
+.who{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.who>div{flex:1 1 300px}
 .who div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .who small{display:block;font-size:14px;font-weight:700;color:var(--ac);margin-bottom:6px}
 .who q{font-size:19px;line-height:1.35;font-weight:700}
+:lang(fr) q{quotes:"«\\202F" "\\202F»"}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px}
 .card h3{font-size:22px;margin-bottom:8px}
@@ -146,7 +149,7 @@ footer a{color:#fff}
  .vid{grid-template-columns:1fr;gap:24px}
  .vid .poster,.vid video.v{max-width:300px;margin-inline:auto;width:100%}
  .vid>div{order:-1}
- .screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;align-items:flex-start}
+ .screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;align-items:stretch}
  .screens::-webkit-scrollbar{display:none}
  .scr{flex:0 0 78%;scroll-snap-align:center}
  .scr div{padding:14px 16px 16px}
@@ -184,17 +187,21 @@ if(p&&/^[A-Za-z0-9_-]{2,32}$/.test(p))document.querySelectorAll('a[href*="play.g
 
 
 def french(lang, page):
-    """French typography: a narrow no-break space before : ; ? ! and no-break spaces inside « », in text only."""
-    if lang != "fr":
+    """Typography in text and in visible attributes (title, alt, aria-label, meta content), never in CSS or JS:
+    fr and it get the curly apostrophe ’; fr also gets a narrow no-break space before : ; ? ! and no-break spaces inside « »."""
+    if lang not in ("fr", "it"):
         return page
-    def fix(m):
-        t = m.group(0)
-        t = re.sub(r" ([:;?!])", "\u202f\\1", t)
-        return t.replace("« ", "«\u00a0").replace(" »", "\u00a0»")
-    head, body = page.split("<body", 1)
-    body, script = body.split("<script>", 1)
-    body = re.sub(r">[^<]+<", fix, body)
-    return head + "<body" + body + "<script>" + script
+    def typo(t):
+        t = t.replace("&#x27;", "’").replace("'", "’")
+        if lang == "fr":
+            t = re.sub(r" ([:;?!])", " \\1", t)
+            t = t.replace("« ", "« ").replace(" »", " »")
+        return t
+    def chunk(c):
+        c = re.sub(r">[^<]+<", lambda m: typo(m.group(0)), c)
+        return re.sub(r'((?:alt|aria-label|content|title)=")([^"]*)(")', lambda m: m.group(1) + typo(m.group(2)) + m.group(3), c)
+    parts = re.split(r"(<(?:script|style)[^>]*>.*?</(?:script|style)>)", page, flags=re.S)
+    return "".join(p if i % 2 else chunk(p) for i, p in enumerate(parts))
 
 
 def esc(s):
@@ -271,7 +278,7 @@ def build_home(lang, langs, N, T, H, PRIV, email, depth, flyer=False):
     faq = []
     when = n["faq"][0]
     if STAGE == "sega":
-        faq.append((when[0], when[1].replace("Пишете ни", f"Пишете ни на {email}") if lang == "bg" else when[1]))
+        faq.append((when[0], when[1].replace("Пишете ни", f"Пишете ни на {email}") if lang == "bg" else when[1], lang != "bg"))
     elif STAGE == "registracia":
         faq.append((when[0], h["when_reg"]))
     faq.append(h["food"])
@@ -279,7 +286,8 @@ def build_home(lang, langs, N, T, H, PRIV, email, depth, flyer=False):
     bq, ba = n["faq"][2]
     faq.append((bq, ba.rsplit(". ", 1)[0] + "."))  # without "That's why the numbers are accurate."
     faq.append(n["faq"][3])
-    faqh = "".join(f'<details class="q"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq)
+    mail = f' <a href="mailto:{email}?subject=Macrolia">{email}</a>'
+    faqh = "".join(f'<details class="q"><summary>{esc(f[0])}</summary><p>{esc(f[1])}{mail if f[2:] and f[2] else ""}</p></details>' for f in faq)
 
     uil = "https://upliftinlife.com/" + ("" if lang == "de" else f"{lang}/")
     impressum = uil + "impressum/"
@@ -341,7 +349,7 @@ def build_home(lang, langs, N, T, H, PRIV, email, depth, flyer=False):
 {video}<section id="screens"{' style="padding-top:0;padding-bottom:40px"' if bro else ' style="padding-bottom:40px"'}><div class="w">
   <div class="kick">{esc(h['scr_kick'])}</div>
   <h2>{esc(h['scr_h'])}</h2>
-  <div class="screens" id="scr" tabindex="0">{scr}</div>
+  <div class="screens{" n8" if len(h["S"]) == 8 else ""}" id="scr" tabindex="0">{scr}</div>
   <div class="nav"><button type="button" id="prev" aria-label="{esc(h['prev'])}">‹</button><button type="button" id="next" aria-label="{esc(h['next'])}">›</button></div>
 </div></section>
 

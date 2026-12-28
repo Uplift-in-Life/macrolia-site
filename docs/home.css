@@ -52,6 +52,7 @@ video.v{border-radius:24px;background:#000}
 .bigplay .tri{border-width:14px 0 14px 23px;margin-left:6px}
 .play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:#1f5c43;color:#fff;font-weight:700;padding:10px 16px;border-radius:999px}
 .screens{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.screens.n8{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .scr{margin:0;background:linear-gradient(#e3f1e6,#cfe7d6);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .scr img{width:100%;aspect-ratio:540/620;object-fit:cover;object-position:top}
 .scr div{background:var(--paper);padding:16px 18px 20px;flex:1}
@@ -68,10 +69,12 @@ video.v{border-radius:24px;background:#000}
 .life small{display:block;font-size:14px;font-weight:700;color:var(--ac);margin-top:14px}
 .life q{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px}
 .ainote{font-size:14px;color:var(--mut);margin-top:16px}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:28px}
+.who{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.who>div{flex:1 1 300px}
 .who div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
 .who small{display:block;font-size:14px;font-weight:700;color:var(--ac);margin-bottom:6px}
 .who q{font-size:19px;line-height:1.35;font-weight:700}
+:lang(fr) q{quotes:"«\202F" "\202F»"}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px}
 .card h3{font-size:22px;margin-bottom:8px}
@@ -116,7 +119,7 @@ footer a{color:#fff}
  .vid{grid-template-columns:1fr;gap:24px}
  .vid .poster,.vid video.v{max-width:300px;margin-inline:auto;width:100%}
  .vid>div{order:-1}
- .screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;align-items:flex-start}
+ .screens{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;align-items:stretch}
  .screens::-webkit-scrollbar{display:none}
  .scr{flex:0 0 78%;scroll-snap-align:center}
  .scr div{padding:14px 16px 16px}
