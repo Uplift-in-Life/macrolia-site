@@ -34,7 +34,7 @@ LANGS = {
 T = {
     "en": dict(
         title="Macrolia: Calories & Macros",
-        desc="Precise calories and macros from the label. Your recipes, portions and goals.",
+        desc="Precise calories and macros from the label. Your recipes, portions and goal.",
         soon="Coming soon to Google Play",
         lead="A food diary for people who want exact numbers, not estimates. Every product comes from the label on the pack in your hand: enter it once, and every day and every recipe is calculated correctly for years.",
         contact="Write to us",
@@ -60,7 +60,7 @@ T = {
     ),
     "bg": dict(
         title="Macrolia: калории и макроси",
-        desc="Точни калории и макроси от етикета. Вашите рецепти, порции и цели.",
+        desc="Точни калории и макроси от етикета. Вашите рецепти, порции и Вашата цел.",
         soon="Скоро в Google Play",
         lead="Дневник на храненето за хора, които искат точни числа, а не приблизителни. Всеки продукт идва от етикета на опаковката, която държите в ръка: въвеждате го веднъж и всеки ден и всяка рецепта се изчисляват вярно години напред.",
         contact="Пишете ни",
@@ -86,7 +86,7 @@ T = {
     ),
     "de": dict(
         title="Macrolia: Kalorien & Makros",
-        desc="Genaue Kalorien und Makros vom Etikett. Ihre Rezepte, Portionen und Ziele.",
+        desc="Genaue Kalorien und Makros vom Etikett. Ihre Rezepte, Portionen und Ihr Ziel.",
         soon="Bald bei Google Play",
         lead="Ein Ernährungstagebuch für Menschen, die genaue Zahlen wollen, keine Schätzungen. Jedes Produkt stammt vom Etikett der Packung in Ihrer Hand: einmal eingeben, und jeder Tag und jedes Rezept wird über Jahre richtig berechnet.",
         contact="Schreiben Sie uns",
@@ -538,7 +538,7 @@ def main():
     write("style.css", CSS.strip() + "\n")
     write("home.css", HOME_CSS.strip() + "\n")
     t = T["en"]
-    nf = page("en", 0, "Macrolia", t["desc"], header("en", 0) + f'<main><h1>404</h1><p>{t["nf"]}</p><p><a href="/">{t["back"]}</a></p></main>', "").replace('href="img', 'href="/img').replace('href="style', 'href="/style').replace('src="img', 'src="/img')
+    nf = page("en", 0, "Macrolia", HOME["en"]["desc"], header("en", 0) + f'<main><h1>404</h1><p>{t["nf"]}</p><p><a href="/">{t["back"]}</a></p></main>', "").replace('href="img', 'href="/img').replace('href="style', 'href="/style').replace('src="img', 'src="/img')
     write("404.html", re.sub(r'href="([a-z]{2})/', r'href="/\1/', nf))
     write("CNAME", "macrolia.app\n")
     write(".nojekyll", "")
