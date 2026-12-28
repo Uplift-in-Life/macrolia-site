@@ -181,12 +181,14 @@ N = {
             ("Кога излиза приложението?", "Подготвяме пускането в Google Play. Пишете ни и ще Ви кажем, когато е готово."),
             ("Има ли версия за iPhone?", "Засега само за Android."),
             ("Защо няма скенер за баркод?", "Базите с баркодове се попълват от потребители и често са грешни или остарели. В Macrolia въвеждате етикета на Вашия продукт веднъж, а основните храни без етикет са с официални стойности. Затова числата са точни."),
-            ("Колко AI снимки мога да направя?", "60 AI снимки на месец: 40 за етикети и 20 за ястия. В 7-те дни безплатен пробен период имате 10."),
+            ("Колко AI снимки мога да направя?", "60 AI снимки на месец: 40 за етикети и 20 за ястия. През 7-дневния безплатен пробен период имате 10."),
         ],
     ),
 }
 
 from texts_i18n import TX, NX, KEYS
+from texts_home2 import H as HOME, PRIV
+from home2 import build_home, BROCHURE, LIFE, CSS as HOME_CSS
 for _l, _t in TX.items():
     T[_l] = _t
 for _l, _n in NX.items():
@@ -506,28 +508,35 @@ def main():
     icon.resize((192, 192), Image.LANCZOS).save(os.path.join(OUT, "img/icon-192.png"), optimize=True)
     logo = Image.open(os.path.join(BRAND, "macrolia-logo.png"))
     logo.resize((304, int(304 * logo.height / logo.width)), Image.LANCZOS).save(os.path.join(OUT, "img/logo.png"), optimize=True)
+    os.makedirs(os.path.join(OUT, "video"))
+    shutil.copy(os.path.join(ASSETS, "screens", "gp-bg.png"), os.path.join(OUT, "img", "gp-bg.png"))
     for lang, c in LANGS.items():
         src = os.path.join(PLAY, c["locale"])
         os.makedirs(os.path.join(OUT, "img", lang))
-        if lang in N:
-            # app screens rendered from the app's preview (assets/shots/<lang>/, see README)
-            for f in sorted(os.listdir(os.path.join(ASSETS, "shots", lang))):
-                shutil.copy(os.path.join(ASSETS, "shots", lang, f), os.path.join(OUT, "img", lang, f))
-            if JANUARY:
-                os.makedirs(os.path.join(OUT, "video"), exist_ok=True)
-                for ext in ("mp4", "jpg"):
-                    shutil.copy(os.path.join(ASSETS, "video", f"sled-bebeto-{lang}.{ext}"), os.path.join(OUT, "video"))
-            write(c["dir"] + "index.html", home_new(lang))
-        else:
-            for n in range(1, 9):
-                im = Image.open(os.path.join(src, "phoneScreenshots", f"{n}.png")).convert("RGB")
-                im.resize((540, 960), Image.LANCZOS).save(os.path.join(OUT, f"img/{lang}/{n}.webp"), quality=82)
-            write(c["dir"] + "index.html", home(lang))
+        # the photo at the top (screen in this language) and the Google Play screenshots 1-8, cut to the app screen
+        for k in ("m", "d"):
+            shutil.copy(os.path.join(ASSETS, "hero", f"{lang}-{k}.jpg"), os.path.join(OUT, "img", lang, f"hero-{k}.jpg"))
+        for i in range(1, 9):
+            im = Image.open(os.path.join(src, "phoneScreenshots", f"{i}.png")).convert("RGB")
+            im.resize((540, 960), Image.LANCZOS).crop((0, 200, 540, 960)).save(os.path.join(OUT, f"img/{lang}/s{i}.webp"), quality=84, method=6)
+        extra = os.path.join(ASSETS, "screens", f"{lang}-s9.webp")
+        if os.path.exists(extra):
+            shutil.copy(extra, os.path.join(OUT, "img", lang, "s9.webp"))
+        n_screens = len(HOME[lang]["S"])
+        assert n_screens == (9 if os.path.exists(extra) else 8), f"{lang}: {n_screens} screen texts"
+        vids = ([BROCHURE[lang][0]] if lang in BROCHURE else []) + [v for v, _ in LIFE.get(lang, [])]
+        for v in vids:
+            for ext in ("mp4", "jpg"):
+                shutil.copy(os.path.join(ASSETS, "video", f"{v}.{ext}"), os.path.join(OUT, "video"))
+        d = 1 if c["dir"] else 0
+        write(c["dir"] + "index.html", build_home(lang, LANGS, N, T, HOME, PRIV, EMAIL, d))
+        write(c["dir"] + "f/index.html", build_home(lang, LANGS, N, T, HOME, PRIV, EMAIL, d + 1, flyer=True))
         Image.open(os.path.join(src, "featureGraphic.png")).convert("RGB").save(os.path.join(OUT, f"img/og-{lang}.png"), optimize=True)
         policy = json.load(open(os.path.join(POLICY, f"policy_{lang}.json"), encoding="utf-8"))
         for kind in ("privacy", "terms"):
             write(c["dir"] + kind + "/index.html", legal(lang, kind, policy))
     write("style.css", CSS.strip() + "\n")
+    write("home.css", HOME_CSS.strip() + "\n")
     t = T["en"]
     nf = page("en", 0, "Macrolia", t["desc"], header("en", 0) + f'<main><h1>404</h1><p>{t["nf"]}</p><p><a href="/">{t["back"]}</a></p></main>', "").replace('href="img', 'href="/img').replace('href="style', 'href="/style').replace('src="img', 'src="/img')
     write("404.html", re.sub(r'href="([a-z]{2})/', r'href="/\1/', nf))
