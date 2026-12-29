@@ -23,7 +23,8 @@ BROCHURE = {
 }
 # Real-people stories (Bulgarian, approved 27.12; "skoro" ending until the launch). Order = groups in NX/N.
 LIFE = {
-    "bg": [("desert-bg", "0:34"), ("sled-bebeto-bg", "0:35"), ("godinite-bg", "0:30"), ("vecherya-bg", "0:33"), ("plan-za-utre-bg", "0:41")],
+    "bg": [("desert-bg", "0:34"), ("sled-bebeto-bg", "0:35"), ("godinite-bg", "0:30"), ("vecherya-bg", "0:33"), ("plan-za-utre-bg", "0:41"),
+           ("portsiya-bg", "0:30", "Който готви на око", "Без забранени храни. Просто знаете колко ядете.")],
 }
 GP_BADGE = {"bg": "bg", "de": "de", "en": "en"}  # official badge files in assets/gp/<x>.png; others use en
 
@@ -95,7 +96,7 @@ video.v{border-radius:24px;background:#000}
 .steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1f5c43;color:#fff;font-weight:800;margin-bottom:14px}
 .steps b{display:block;font-size:19px;line-height:1.3;margin-bottom:6px}
 .steps p{color:var(--mut);font-size:16px}
-.life{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:32px}
+.life{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:32px}
 .life small{display:block;font-size:14px;font-weight:700;color:var(--ac);margin-top:14px}
 .life q{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-top:4px}
 .ainote{font-size:14px;color:var(--mut);margin-top:16px}
@@ -262,7 +263,7 @@ def build_home(lang, langs, N, T, H, PRIV, email, depth, flyer=False):
 
     if life:
         cards = "".join(f'<div><a class="poster" href="{up}video/{v}.mp4" data-video aria-label="{esc(h["play_aria"].format(t=g[0]))}"><img src="{up}video/{v}.jpg" alt="" width="540" height="960" loading="lazy"><span class="play"><span class="tri"></span>{d}</span></a><small>{esc(g[0])}</small><q>{esc(g[1])}</q></div>'
-                        for (v, d), g in zip(life, n["groups"]))
+                        for (v, d, *x), g in zip(life, list(n["groups"]) + [tuple(e[2:]) for e in life[len(n["groups"]):]]))
         who = f'<div class="life">{cards}</div><p class="ainote">{esc(h["ainote"])}</p>'
     else:
         who = '<div class="who">' + "".join(f"<div><small>{esc(a)}</small><q>{esc(b)}</q></div>" for a, b in n["groups"]) + "</div>"

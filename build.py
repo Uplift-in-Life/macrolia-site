@@ -157,7 +157,7 @@ N = {
             ("Готова база", "Над 270 основни храни с официални стойности и над 100 рецепти, които можете да променяте."),
         ],
         who="За кого е",
-        who_h="За всяка, която иска да остане в режим",
+        who_h="За всеки, който иска да остане в режим",
         groups=[
             ("Уморената от йо-йо", "Йо-йо не идва от режима. Идва, когато спрете."),
             ("Младата майка", "След бебето пак влизате в режим."),
@@ -524,7 +524,7 @@ def main():
             shutil.copy(extra, os.path.join(OUT, "img", lang, "s9.webp"))
         n_screens = len(HOME[lang]["S"])
         assert n_screens == (9 if os.path.exists(extra) else 8), f"{lang}: {n_screens} screen texts"
-        vids = ([BROCHURE[lang][0]] if lang in BROCHURE else []) + [v for v, _ in LIFE.get(lang, [])]
+        vids = ([BROCHURE[lang][0]] if lang in BROCHURE else []) + [e[0] for e in LIFE.get(lang, [])]
         for v in vids:
             for ext in ("mp4", "jpg"):
                 shutil.copy(os.path.join(ASSETS, "video", f"{v}.{ext}"), os.path.join(OUT, "video"))
