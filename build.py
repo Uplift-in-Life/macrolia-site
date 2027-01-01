@@ -535,6 +535,10 @@ def main():
         policy = json.load(open(os.path.join(POLICY, f"policy_{lang}.json"), encoding="utf-8"))
         for kind in ("privacy", "terms"):
             write(c["dir"] + kind + "/index.html", legal(lang, kind, policy))
+    # older video files that outside pages (upliftinlife.com) may still link to: keep them served
+    for v in ("broshura-bg-2612",):
+        for ext in ("mp4", "jpg"):
+            shutil.copy(os.path.join(ASSETS, "video", f"{v}.{ext}"), os.path.join(OUT, "video"))
     write("style.css", CSS.strip() + "\n")
     write("home.css", HOME_CSS.strip() + "\n")
     t = T["en"]
