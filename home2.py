@@ -17,7 +17,7 @@ INSTAGRAM = "https://www.instagram.com/macrolia.app/"
 
 # Only approved videos (Jordanka's yes). file = assets/video/<file>.mp4 + .jpg (poster); new version = new name.
 BROCHURE = {
-    "bg": ("broshura-bg-2612", "3:07", 3),
+    "bg": ("broshura-bg-0101", "3:07", 3),
     "en": ("broshura-en-2712", "2:54", 3),
     "de": ("broshura-de-2712", "3:15", 3),
 }
